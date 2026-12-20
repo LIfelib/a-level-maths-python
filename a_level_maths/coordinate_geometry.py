@@ -31,6 +31,8 @@ def line_through_points(first: Point, second: Point) -> tuple[float, float]:
     """
     dx = second[0] - first[0]
     if dx == 0:
+        if second[1] == first[1]:
+            raise ValueError("two distinct points are required to define a line")
         raise ValueError("a vertical line has no finite gradient")
     gradient = (second[1] - first[1]) / dx
     return gradient, first[1] - gradient * first[0]

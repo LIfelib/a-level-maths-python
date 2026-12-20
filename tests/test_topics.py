@@ -49,6 +49,8 @@ class GeometryAndSequenceTests(unittest.TestCase):
         self.assertEqual(line_through_points((0, 1), (2, 5)), (2, 1))
         with self.assertRaises(ValueError):
             line_through_points((2, 1), (2, 5))
+        with self.assertRaises(ValueError):
+            line_through_points((2, 1), (2, 1))
 
     def test_sequences_and_series(self):
         self.assertEqual(arithmetic_nth_term(3, 2, 5), 11)
@@ -66,6 +68,8 @@ class TrigonometryAndExponentialTests(unittest.TestCase):
         self.assertAlmostEqual(sine_rule_side(10, 30, 90), 20)
         with self.assertRaises(ValueError):
             cosine_rule_side(5, 7, 180)
+        with self.assertRaises(ValueError):
+            sine_rule_side(10, 100, 80)
 
     def test_growth_and_logarithm_domains(self):
         self.assertAlmostEqual(compound_growth(1000, 5, 2), 1102.5)

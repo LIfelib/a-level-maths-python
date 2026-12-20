@@ -15,6 +15,8 @@ def sine_rule_side(known_side: float, known_angle_degrees: float,
     """Find a side using a/sin(A) = b/sin(B)."""
     _check_angle(known_angle_degrees)
     _check_angle(target_angle_degrees)
+    if known_angle_degrees + target_angle_degrees >= 180:
+        raise ValueError("the two angles must sum to less than 180 degrees")
     if known_side <= 0:
         raise ValueError("side lengths must be positive")
     return known_side * sin(radians(target_angle_degrees)) / sin(
